@@ -1,3 +1,9 @@
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 /*
  * multi-tu-cpuid-c17 — Benchmark Harness for ZND-08 (compiled in TU1 without /arch:AVX2)
  */
