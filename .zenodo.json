@@ -1,0 +1,25 @@
+{
+  "title": "multi-tu-cpuid-c17: Multi-TU Isolation (TU1 0-VEX vs. TU2 AVX2) & CPUID Dispatch Artifact (ZND-08)",
+  "description": "Reproducible ISO C17 artifact accompanying ZND-08 ('Translation-Unit Isolation (Portable TU1 vs. AVX2 TU2) for Safe Runtime CPUID Dispatch in ISO C17'). Proves via static disassembly that compiling a scalar fallback inside an /arch:AVX2 unit silently injects 28 VEX instructions (triggering SIGILL on legacy SSE2 CPUs), whereas strict TU1 (0-VEX) / TU2 (/arch:AVX2) isolation with cached CPUID+XGETBV achieves 36.25x speedup (121.64 GB/s) at zero dispatch overhead versus +2.106 us (+48.7%) for uncached CPUID.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "keywords": [
+    "multi-TU isolation",
+    "CPUID dispatch",
+    "AVX2",
+    "VEX contamination",
+    "SIGILL",
+    "ISO C17",
+    "static binary analysis",
+    "SIMD portability"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this artifact or methodology, please cite it as below."
+title: "multi-tu-cpuid-c17: Multi-TU Isolation (TU1 0-VEX vs. TU2 AVX2) & CPUID Dispatch Artifact (ZND-08)"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: MIT
+repository-code: "https://github.com/merun-labs/multi-tu-cpuid-c17"
+authors:
+  - family-names: "Morbeck"
+    given-names: "R."
+    affiliation: "Merun Labs, Brasília, DF, Brazil"
+    orcid: "https://orcid.org/0009-0009-8291-4263"
+keywords:
+  - multi-TU isolation
+  - CPUID dispatch
+  - AVX2
+  - VEX contamination
+  - SIGILL
+  - ISO C17
+  - static binary analysis
+  - SIMD portability
