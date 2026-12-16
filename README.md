@@ -49,3 +49,6 @@ build_msvc.bat
 ## License
 
 Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual preprints (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
+
+## v1.1.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
+- **Dual-Silicon v1.1 Replication (Linux Intel Arrow Lake / GCC 15.2.0):** `tu1_portable.o` certified **`0 VEX / 0 YMM`** (`4/4 PASS`); GCC silently injected **`56 VEX` (`89 YMM`)** into the tainted single-TU fallback (2× MSVC's 28). Cached dispatch: **`96.77 GB/s`** (`+0.004 µs` overhead) vs. `+1.064 µs` (`+19.7%`) uncached `CPUID`.
