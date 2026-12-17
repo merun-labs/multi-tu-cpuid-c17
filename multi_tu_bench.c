@@ -60,13 +60,18 @@ int main(void) {
     int has_avx2 = cpu_has_avx2_safe();
     uint64_t r_sc = sad_u8_scalar_tu1(a, b, N);
     uint64_t r_dp = sad_u8_dispatch_safe(a, b, N, 0);
-    uint64_t r_ta = sad_u8_tainted_single_tu_fallback(a, b, N, 0);
+    uint64_t r_ta = has_avx2 ? sad_u8_tainted_single_tu_fallback(a, b, N, 0) : r_sc;
     if (r_sc != r_dp || r_sc != r_ta) {
         fprintf(stderr, "PARITY FAIL: sc=%llu dp=%llu ta=%llu\n",
                 (unsigned long long)r_sc, (unsigned long long)r_dp, (unsigned long long)r_ta);
         return 1;
     }
     printf("PARITY_OK: has_avx2=%d sad=%llu (N=%zu bytes)\n", has_avx2, (unsigned long long)r_sc, N);
+    if (!has_avx2) {
+        printf("LEGACY_CPU_SAFE: AVX2 unavailable; TU1 scalar fallback verified with zero VEX execution.\n");
+        free(a); free(b);
+        return 0;
+    }
 
     /* ABBA r=15: TU1 Scalar vs TU2 AVX2 Direct vs Cached Dispatch vs Uncached CPUID Dispatch */
     const int ROUNDS = 15;
@@ -99,6 +104,10 @@ int main(void) {
         double d1 = (now_us() - t0) / (double)ITERS;
 
         t0 = now_us();
+        for (int i = 0; i < ITERS; i++) sink ^= sad_u8_dispatch_safe(a, b, N, 0);
+        double d2 = (now_us() - t0) / (double)ITERS;
+
+        t0 = now_us();
         for (int i = 0; i < ITERS; i++) sink ^= sad_u8_dispatch_cached(a, b, N);
         double c2 = (now_us() - t0) / (double)ITERS;
 
@@ -111,11 +120,11 @@ int main(void) {
         double s2 = (now_us() - t0) / (double)ITERS;
 
         ts[idx] = s1; ta[idx] = v1; tc[idx] = c1; td[idx] = d1; idx++;
-        ts[idx] = s2; ta[idx] = v2; tc[idx] = c2; td[idx] = d1; idx++;
+        ts[idx] = s2; ta[idx] = v2; tc[idx] = c2; td[idx] = d2; idx++;
         double ms_r = 0.5 * (s1 + s2);
         ratios[r]        = ms_r / (0.5 * (v1 + v2));
         ratios_cached[r] = ms_r / (0.5 * (c1 + c2));
-        ratios_disp[r]   = ms_r / d1;
+        ratios_disp[r]   = ms_r / (0.5 * (d1 + d2));
     }
 
     double ms, rs, mv, rv, mc, rc, md, rd, msp, rsp, mspc, rspc, mspd, rspd;

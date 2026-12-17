@@ -1,0 +1,19 @@
+rm -f *.o *.obj multi_tu_bench multi_tu_bench.exe
+cc -O2 -std=c17 -Wall -Wextra -c tu1_portable.c -o tu1_portable.o
+cc -O2 -std=c17 -Wall -Wextra -mavx2 -c tu2_avx2.c -o tu2_avx2.o
+cc -O2 -std=c17 -Wall -Wextra -c multi_tu_bench.c -o multi_tu_bench.o
+cc tu1_portable.o tu2_avx2.o multi_tu_bench.o -o multi_tu_bench
+./multi_tu_bench
+PARITY_OK: has_avx2=1 sad=22415802 (N=262144 bytes)
+TU1_SCALAR      : median=  36.03 us (rIQR=2.81%) | BW= 14.55 GB/s
+TU2_AVX2_DIRECT : median=   5.41 us (rIQR=2.36%) | BW= 96.88 GB/s | speedup= 6.66x (rIQR=0.80%)
+TU1_CACHED_DISP : median=   5.37 us (rIQR=2.80%) | BW= 97.56 GB/s | speedup= 6.66x (rIQR=0.91%, overhead=-0.037 us)
+TU1_UNCACHED_CP : median=   6.39 us (rIQR=2.25%) | BW= 82.00 GB/s | speedup= 5.59x (overhead=+0.982 us)
+SINK=0
+=== ISA GATE v1.2 AUDIT: tu1_portable_gcc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+cpu_has_avx2_safe              |   48 |   125 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+sad_u8_scalar_tu1              |  104 |   409 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+sad_u8_dispatch_safe           |   19 |    77 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+sad_u8_dispatch_cached         |   24 |   104 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ISA_GATE_SUMMARY file=tu1_portable_gcc.asm funcs=4 pass=4 block=0 elapsed_ms=0.41
