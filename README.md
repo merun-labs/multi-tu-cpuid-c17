@@ -1,7 +1,7 @@
 # multi-tu-cpuid-c17
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25305933.svg)](https://doi.org/10.5281/zenodo.25305933)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25305932.svg)](https://doi.org/10.5281/zenodo.25305932)
 [![Standard: ISO C17](https://img.shields.io/badge/Standard-ISO%20C17-00599C.svg)]()
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8291--4263-A6CE39.svg)](https://orcid.org/0009-0009-8291-4263)
 [![Bitcoin Prior Art](https://img.shields.io/badge/Bitcoin%20Block-%23980431-F7931A.svg)](proof/registrarobra/README.md)
@@ -27,7 +27,7 @@ make test
 build_msvc.bat
 ```
 
-## Reference Results (`MSVC 18 x64 /O2`, `N = 262,144 B`, `r = 15` ABBA)
+## Reference Results (`MSVC 19.50 x64 /O2`, `N = 262,144 B`, `r = 15` ABBA)
 
 | Execution Path | VEX Insns | Median (`us`) | Bandwidth | Speedup | Dispatch Overhead |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -50,5 +50,5 @@ build_msvc.bat
 
 Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual preprints (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
 
-## v1.1.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
+## v1.2.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
 - **Dual-Silicon v1.1 Replication (Linux Intel Arrow Lake / GCC 15.2.0):** `tu1_portable.o` certified **`0 VEX / 0 YMM`** (`4/4 PASS`); GCC silently injected **`56 VEX` (`89 YMM`)** into the tainted single-TU fallback (2× MSVC's 28). Cached dispatch: **`96.77 GB/s`** (`+0.004 µs` overhead) vs. `+1.064 µs` (`+19.7%`) uncached `CPUID`.
