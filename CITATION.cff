@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this artifact or methodology, please cite it as below."
 title: "multi-tu-cpuid-c17: Multi-TU Isolation (TU1 0-VEX vs. TU2 AVX2) & CPUID Dispatch Artifact (ZND-08)"
-version: "1.2.0"
-date-released: "2026-12-17"
+version: "1.3.0"
+date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/merun-labs/multi-tu-cpuid-c17"
 doi: "10.5281/zenodo.25305932"
